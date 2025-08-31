@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JS (พร้อม Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <script src="../script/config.js"></script>
+<script src="../script/auth.js"></script>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content overflow-auto vh-100">
+        <!-- <div class="container">
+            <div class="card blue" onclick="window.location.href='detailroom.html'">
+                <div>
+                    <h3 style="font-weight: normal; opacity: 0.9;">Most Booking Room</h3>
+                    <p id="room-name" style="font-weight:bolder; font-size: 20px;">Loading...</p>
+                    <canvas id='pointLineCardChart1' style='width: 80px; height: 100px;'></canvas>
+                </div>
+            </div>
+
+            <div class="card sky">
+                <div onclick="window.location.href='broken_equipment.html'">
+                    <h3 style="font-weight: normal; opacity: 0.9;">Most Brokend Equipment</h3>
+                    <p id="equipment-name" style="font-weight: bold; font-size: large;">Loading...</p>
+                    <canvas id='pointLineCardChart2' ></canvas>
+                </div>
+            </div>
+            <div class="card yellow" onclick="window.location.href='graphdetail.html'">
+                <div>
+                    <h3 style="font-weight: normal; opacity: 0.9;">Most Time Used</h3>
+                    <p id="time" style="font-weight:bolder; font-size: 16px;">Loading...</p>
+                    <canvas id='pointLineCardChart3' ></canvas>
+                </div>
+            </div>
+            <div class="card red">
+                <div onclick="window.location.href='student.html'">
+                    <h3 style="font-weight: normal; opacity: 0.9;">Most Department</h3>
+                    <p id="department-name">Loading...</p>
+                    <canvas id='pointLineCardChart4' ></canvas>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="large-card" style="justify-content: center; align-items: center;">
+            <h3>ห้องที่ใช้เยอะที่สุด</h3>
+            <div class="mb-3 text-center">
+                <label for="roomFilter" class="form-label">เลือกห้อง:</label>
+                <select id="roomFilter" class="form-select w-auto d-inline" onchange="filterRoom()">
+                    <option value="">ทั้งหมด</option> <!-- Default: show all rooms -->
+                    <!-- เพิ่ม options ห้องจะถูกโหลดจาก JS -->
+                </select>
+            </div>
+            <div class="chart-container" style="display: flex; justify-content: center; align-items: center;">
+                <canvas id="barChart" style="height: 300px ; align-items: center;"></canvas>
+            </div>
+            <button class="details-btn" onclick="window.location.href='detailroom.html'">Details</button>
+        </div>
+        
+        
+        
+
+        <div class="statistics-container">
+            <div class="statistics-card">
+                <h5>จำนวนคนจอง
+                    <div class="dropdown d-inline">
+                        <i class="bi bi-caret-down-fill" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            style="color: #929292; font-size: 10px;">
+                        </i>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showChart('day')">วัน</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showChart('week')">สัปดาห์</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showChart('month')">เดือน</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showChart('year')">ปี</a></li>
+                        </ul>
+                    </div>
+                </h5>
+                <div style=" width: 100%; height: 80%;display: flex;align-items: center;justify-content: center;">
+                    <canvas id='pointLineChart' style=" width: 100% !important; height: 100% !important;"></canvas>
+
+                </div>
+                <!-- <canvas id="bookingChart"></canvas> -->
+                <button class="details-btn" onclick="window.location.href='graphdetail.html'">Details</button>
+            </div>
+
+            <div class="statistics-card">
+                <h5 style="text-align: center;">อุปกรณ์
+                    <div class="dropdown d-inline">
+                        <i class="bi bi-caret-down-fill" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            style="color: #929292; font-size: 10px;">
+                        </i>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showDoughnutChart(2)">อุปกรณ์แจ้งซ่อม</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#" onclick="showDoughnutChart(1)">อุปกรณ์ยืม</a></li>
+                        </ul>
+                    </div>
+                </h5>
+                <!-- <img src="Insert graph.jpg" alt="ใส่รูปกราฟ" width="250" height="250"><br> -->
+                <div class="chart-container"
+                    style=" width: 100%;height: 80%;display: flex; align-items: center;justify-content: center;">
+                    <canvas id="doughnutChart2" style="width: 80%;"
+                        onclick="window.location.href='broken_equipment.html'"></canvas>
+                    <canvas id="doughnutChart1" style="display: none; width: 80%;"
+                        onclick="window.location.href='borrow_equipment.html'"></canvas>
+                </div>
+                <button class="details-btn" onclick="window.location.href='eqiup.html'">Details</button>
+            </div>
+
+            <div class="statistics-card">
+                <h6 style="text-align: center;">บุคคลที่จองใช้งานห้องบ่อยที่สุด</h6>
+                <section style="margin-top: 40px;">
+                    <!-- ฟอร์มเลือกห้องและบทบาท -->
+                    <div class="filters">
+                        <label for="room">เลือกห้อง:</label>
+                        <select id="room" name="room">
+                            <!-- ตัวเลือกห้องจะถูกเติมจาก API -->
+                            <option value="">ทั้งหมด</option>  <!-- ให้เลือกทั้งหมดเป็นค่าเริ่มต้น -->
+                        </select>
+                        
+                        <label for="role">เลือกบทบาท:</label>
+                        <select id="role" name="role">
+                            <option value="">ทั้งหมด</option>
+                            <option value="student">นิสิต</option>
+                            <option value="teacher">อาจารย์</option>
+                        </select>
+                        
+                        <!-- ปุ่มกรอง -->
+                        <button onclick="applyFilters()">กรองข้อมูล</button>
+                    </div>
+                    
+                    <!-- แสดงข้อมูลผู้ใช้งาน -->
+                    <section id="userList">
+                        <!-- ข้อมูลจะถูกแสดงที่นี่ -->
+                    </section>
+                    
+                    <!-- ปุ่มไปที่หน้ารายละเอียด -->
+                    <button class="details-btn" onclick="window.location.href='student.html'">Details</button>
+                </section>
+            </div>
+            
+            
+            <div class="statistics-card">
+                <h6 style="text-align: center;">บุคคลที่แจ้งซ่อมอุปกรณ์บ่อยที่สุด</h6>
+            
+                <div style="margin-top: 20px; text-align: center;">
+                    <label for="roleFilter">บทบาท:</label>
+                    <select id="roleFilter" onchange="loadTopReporters()"> <!-- เพิ่ม event onchange -->
+                        <option value="">ทั้งหมด</option>
+                        <option value="student">นิสิต</option>
+                        <option value="teacher">อาจารย์</option>
+                    </select>
+                </div>
+            
+                <section id="ReportList" style="margin-top: 20px;"></section>
+            
+                <button class="details-btn" onclick="window.location.href='reporttable.html'">Details</button>
+            </div>
+
+    </div>
+</body>
+<script src="../script/config.js"></script>
+<script src="../script/auth.js"></script>
+<script src="script/dashboard.js"></script>
+<script>
+    
+    
+
+</script>
+
+</html>
